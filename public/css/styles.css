@@ -1,0 +1,163 @@
+/* ===== Color Palette ===== */
+:root {
+  --dark-bg: #222831;
+  --dark-accent: #393E46;
+  --primary: #00ADB5;
+  --light: #EEEEEE;
+}
+
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--light);
+  line-height: 1.6;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--dark-accent);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--light);
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* ===== Buttons ===== */
+.btn, .btn-primary {
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn:hover {
+  background-color: var(--primary);
+  color: var(--dark-bg);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--dark-bg);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* ===== Hero ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90vh;
+  background: linear-gradient(135deg, var(--dark-accent), var(--dark-bg));
+  text-align: center;
+  padding: 0 2rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  color: var(--light);
+  font-size: 1.1rem;
+}
+
+/* ===== Features ===== */
+.features {
+  padding: 4rem 2rem;
+  text-align: center;
+  background-color: var(--dark-bg);
+}
+
+.features h2 {
+  margin-bottom: 2rem;
+  color: var(--primary);
+}
+
+.feature-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.feature-card {
+  background-color: var(--dark-accent);
+  padding: 2rem;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== Pricing ===== */
+.pricing {
+  padding: 4rem 2rem;
+  text-align: center;
+  background-color: var(--dark-accent);
+}
+
+.pricing h2 {
+  color: var(--primary);
+  margin-bottom: 2rem;
+}
+
+.pricing-card {
+  background-color: var(--dark-bg);
+  padding: 2rem;
+  border-radius: 10px;
+  display: inline-block;
+  min-width: 250px;
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  background-color: var(--dark-accent);
+  color: var(--light);
+  font-size: 0.9rem;
+}

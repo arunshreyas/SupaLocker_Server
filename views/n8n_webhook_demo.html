@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>n8n Webhook File Uploader</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #eee;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #6cf;
+        }
+
+        input,
+        button {
+            margin: 10px;
+            padding: 10px;
+            font-size: 1rem;
+        }
+
+        #output {
+            margin-top: 20px;
+            background: #222;
+            padding: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            text-align: left;
+            display: none;
+            width: 90%;
+            max-width: 700px;
+            margin-inline: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Upload PDF to n8n Webhook</h2>
+    <input type="file" id="fileInput" accept=".pdf">
+    <button id="uploadBtn">Send to Webhook</button>
+    <p id="status"></p>
+    <div id="output"></div>
+
+    <script>
+        const webhookURL = "https://sxryxas.app.n8n.cloud/webhook-test/pdf-upload";
+        const uploadBtn = document.getElementById("uploadBtn");
+        const fileInput = document.getElementById("fileInput");
+        const status = document.getElementById("status");
+        const output = document.getElementById("output");
+
+        uploadBtn.addEventListener("click", async () => {
+            if (!fileInput.files.length) {
+                alert("Please select a file first!");
+                return;
+            }
+
+            status.textContent = "📤 Uploading...";
+            output.style.display = "none";
+            output.textContent = "";
+
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+
+            try {
+                const response = await fetch(webhookURL, {
+                    method: "POST",
+                    body: formData
+                });
+
+                const text = await response.text(); // get raw text
+                status.textContent = "✅ Response from n8n:";
+                output.style.display = "block";
+
+                // Try to parse JSON prettily if possible
+                try {
+                    const json = JSON.parse(text);
+                    output.textContent = JSON.stringify(json, null, 2);
+                } catch {
+                    output.textContent = text;
+                }
+
+            } catch (err) {
+                status.textContent = "❌ Error: " + err.message;
+            }
+        });
+    </script>
+</body>
+
+</html>
